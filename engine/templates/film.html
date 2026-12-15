@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8">
+<!-- motion-forge film page. Rules: everything is a function of t (seconds); no Math.random (use MF.rng(seed)), no CSS animation, no Date.
+     Served by the renderer: /engine/... = skill engine, /project/... = this project folder. Effects: /engine/fx/<id>.js -->
+<script type="importmap">{"imports":{"three":"/engine/node_modules/three/build/three.module.js","three/addons/":"/engine/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as MF from '/engine/runtime/mf.js';
+const V = await (await fetch('/project/plan/variation.json')).json().catch(() => ({ knobs: {} }));   // seeded choices from `mf.py vary`
+let W; // W('слово') -> seconds, from audio/voice.words.json
+
+MF.film({ width: 1080, height: 1920, fps: 30, duration: 30,
+  async setup() {
+    await MF.fonts();
+    W = await MF.words('/project/audio/voice.words.json').catch(() => Object.assign(() => 0, { end: () => 0 }));
+    // load images: this.hero = await MF.image('/project/assets/hero.png');
+  },
+  render(t, ctx) {
+    ctx.fillStyle = '#111'; ctx.fillRect(0, 0, 1080, 1920);
+    // beats: if (t < W('шаг')) { ... } else { ... }
+    MF.grain(ctx, t, 0.05);
+  },
+});
+</script>

@@ -1,0 +1,163 @@
+{
+  "id": "archive-collage",
+  "name": "Архив",
+  "en": "Archive Collage",
+  "aliases": ["архив", "коллаж", "досье", "ризограф"],
+  "version": 1,
+  "status": "stable",
+  "author": "aslanbek",
+  "summary": "Risograph cut-out collage on real stock photos of objects (no people): paper, halftone, 2-colour riso misregistration, torn paper, typewriter titles, red marker and hand-written callouts. A dossier that sorts things out.",
+  "best_for": {
+    "goals": ["explain", "leads", "myth"],
+    "topics": [
+      "промпт",
+      "техзадание",
+      "миф",
+      "разбор",
+      "история",
+      "сравнение",
+      "ошибки",
+      "документ",
+      "архив",
+      "досье",
+      "правила"
+    ],
+    "moods": ["тепло", "рукотворно", "расследование", "по полочкам"]
+  },
+  "energy": 0.65,
+  "needs": {
+    "voice": true,
+    "ai_images": false,
+    "stock": true,
+    "three": false
+  },
+  "format": {
+    "aspect": "9:16",
+    "duration": [24, 32],
+    "fps": 30
+  },
+  "look": {
+    "palette": {
+      "paper": "#EFE8DA",
+      "ink": "#1C1B22",
+      "red": "#F2483B",
+      "blue": "#2E56E0",
+      "pencil": "#8C8577"
+    },
+    "fonts": {
+      "display": "Rubik Mono One",
+      "text": "PT Serif 400/700",
+      "hand": "Caveat 600-700",
+      "label": "PT Mono"
+    },
+    "texture": "paper fibre + gate weave always on; photos as halftone or 2-colour riso (red/blue) with 2 px misregistration; dust 30 %",
+    "safe_zone": "key text between y=260 and y=1500"
+  },
+  "structure": [
+    {
+      "role": "hook",
+      "seconds": [2.5, 3.5],
+      "options": [
+        "a cut-out object slaps onto paper (shake 3 frames), typewriter title over it",
+        "torn paper rips open from the centre, title typed underneath",
+        "stamp hits the paper first, then the object slaps beside it"
+      ]
+    },
+    {
+      "role": "setup",
+      "seconds": [5, 7.5],
+      "options": [
+        "drawer/box slides out, 3-4 dossier cards fan out of it, each flips to its label",
+        "cards drop one by one into a 2×2 grid with pins",
+        "an index strip of tabs; each tab pulls out a card"
+      ]
+    },
+    {
+      "role": "problem",
+      "seconds": [6, 8],
+      "options": [
+        "a 'bad' document; red marker circles the empty fields, Caveat notes 'пусто?'",
+        "two documents side by side, the bad one is crossed out in red marker"
+      ]
+    },
+    {
+      "role": "solution",
+      "seconds": [5, 7.5],
+      "options": [
+        "papers stack into a neat row, torn paper reveals the formula",
+        "filled card slides over the bad one; blue riso highlight on each field"
+      ]
+    },
+    {
+      "role": "cta",
+      "seconds": [3, 4],
+      "options": [
+        "stamp 'ДЕЛО ОТКРЫТО' + code word typed on a paper label",
+        "red colour flood, code word in Rubik Mono One, pencil underline"
+      ]
+    }
+  ],
+  "effects": {
+    "signature": ["paper-texture", "halftone", "riso-print", "torn-paper", "typewriter", "marker-highlight", "callout"],
+    "min_signature": 5,
+    "pool": [
+      "on-twos",
+      "camera-shake",
+      "card-flip",
+      "card-fan",
+      "flash-cut",
+      "color-flood",
+      "match-cut",
+      "dust-scratches",
+      "duotone",
+      "kinetic-underline",
+      "punch-in",
+      "mask-wipe"
+    ],
+    "pool_pick": 3
+  },
+  "variation": {
+    "knobs": {
+      "riso_offset_px": [1.5, 3],
+      "cutout_tilt_deg": [-6, 6],
+      "photo_treatment": ["halftone", "riso-red-blue", "duotone-ink-red"],
+      "accent": ["red", "blue"],
+      "cut_in_fps": [8, 12],
+      "paper_shade": ["#EFE8DA", "#F2ECDD", "#E9E1D0"],
+      "layout": ["centre-hero", "top-text-bottom-object", "grid-2x2", "pinned-board"]
+    },
+    "notes": [
+      "cut-outs enter on twos (8-12 fps steps), then hold; everything else smooth",
+      "photos are real stock objects/places, never people; credit them",
+      "max 4 transition types: torn paper, flash, colour flood, match cut"
+    ]
+  },
+  "sound": {
+    "music": false,
+    "sfx": ["type", "shutter", "pop", "impact", "whoosh-low", "tick"],
+    "foley_hint": "paper slaps, typewriter keys, stamp thump",
+    "lufs": -14
+  },
+  "assets": {
+    "stock_queries": [
+      "typewriter",
+      "card catalog",
+      "library drawers",
+      "archive folders",
+      "rotary phone",
+      "server room corridor",
+      "desk top view",
+      "file cabinet",
+      "magnifying glass",
+      "rubber stamp"
+    ],
+    "sources": "mf.py assets search --kind image --source openverse|wikimedia|pexels; then mf.py cutout",
+    "rules": "objects and places only; check licence; write credits.json"
+  },
+  "rules": ["every cut-out has a 6-10 px paper border and a soft drop shadow", "hand notes in Caveat only for 1-3 words"],
+  "files": {
+    "guide": "style.md",
+    "demo": "demo.mp4",
+    "preview": "preview.jpg"
+  }
+}

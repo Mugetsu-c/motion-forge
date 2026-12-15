@@ -1,0 +1,28 @@
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Render work and local runs
+.mf-queue/
+.mfhome/
+runs/
+deliver/
+out/
+*.log
+
+# Development material that is not part of the skill
+examples/
+docs/
+evals/
+.github/
+*.bundle
+
+# Local tool folders and OS files
+.agents/
+.aws/
+.codex/
+.claude/
+.DS_Store
+Thumbs.db

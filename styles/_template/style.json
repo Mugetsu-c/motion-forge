@@ -1,0 +1,82 @@
+{
+  "id": "my-style",
+  "name": "Мой стиль",
+  "en": "My Style",
+  "aliases": [],
+  "version": 1,
+  "status": "draft",
+  "author": "",
+  "summary": "One sentence: what the viewer sees and why it works.",
+  "best_for": {
+    "goals": ["explain"],
+    "topics": ["тема"],
+    "moods": ["настроение"]
+  },
+  "energy": 0.6,
+  "needs": {
+    "voice": true,
+    "ai_images": false,
+    "stock": false,
+    "three": false
+  },
+  "format": {
+    "aspect": "9:16",
+    "duration": [20, 30],
+    "fps": 30
+  },
+  "look": {
+    "palette": {
+      "bg": "#111111",
+      "ink": "#FFFFFF",
+      "accent": "#FF3D00"
+    },
+    "fonts": {
+      "display": "Unbounded 700",
+      "text": "Manrope 500"
+    },
+    "texture": "finish: grain/paper/scanlines…",
+    "safe_zone": "key text between y=288 and y=1500"
+  },
+  "structure": [
+    {
+      "role": "hook",
+      "seconds": [1.5, 3],
+      "options": ["option A", "option B"]
+    },
+    {
+      "role": "body",
+      "seconds": [8, 15],
+      "options": ["option A", "option B"]
+    },
+    {
+      "role": "cta",
+      "seconds": [2.5, 4],
+      "options": ["option A", "option B"]
+    }
+  ],
+  "effects": {
+    "signature": ["word-stagger", "flash-cut"],
+    "min_signature": 2,
+    "pool": ["punch-in", "mask-wipe", "film-grain"],
+    "pool_pick": 2
+  },
+  "variation": {
+    "knobs": {
+      "transition_frames": [4, 8],
+      "accent": ["#FF3D00", "#2E56E0"]
+    },
+    "notes": ["what must vary and how"]
+  },
+  "sound": {
+    "music": false,
+    "sfx": ["whoosh", "tick"],
+    "lufs": -14
+  },
+  "assets": {
+    "rules": "where images come from"
+  },
+  "rules": ["hard rules of the style"],
+  "files": {
+    "guide": "style.md"
+  }
+}

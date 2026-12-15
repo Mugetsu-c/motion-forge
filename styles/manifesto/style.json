@@ -1,0 +1,153 @@
+{
+  "id": "manifesto",
+  "name": "Манифест",
+  "en": "Manifesto",
+  "aliases": ["манифест", "типографика", "swiss"],
+  "version": 1,
+  "status": "stable",
+  "author": "aslanbek",
+  "summary": "Pure typography on a Swiss grid: full-width condensed words, word-by-word reveals, slot machine, grey-to-ink, signal-orange floods, one inverted beat. No images at all. A confident thesis on the beat.",
+  "best_for": {
+    "goals": ["opinion", "leads", "announce"],
+    "topics": [
+      "позиция",
+      "правила",
+      "манифест",
+      "миф",
+      "хватит",
+      "навык",
+      "задача",
+      "курс",
+      "эфир",
+      "анонс",
+      "мнение",
+      "ошибки"
+    ],
+    "moods": ["уверенно", "прямо", "резко", "лозунг"]
+  },
+  "energy": 0.8,
+  "needs": {
+    "voice": true,
+    "ai_images": false,
+    "stock": false,
+    "three": false
+  },
+  "format": {
+    "aspect": "9:16",
+    "duration": [20, 30],
+    "fps": 30
+  },
+  "look": {
+    "palette": {
+      "paper": "#F3F0E8",
+      "ink": "#111111",
+      "signal": "#FF3D00",
+      "grid": "#D6D0C2"
+    },
+    "fonts": {
+      "display": "Sofia Sans Extra Condensed 800-900",
+      "text": "Golos Text 500-700",
+      "label": "IBM Plex Mono 400/600"
+    },
+    "texture": "flat; grid lines #D6D0C2 at 1 px; very light grain 2 %",
+    "safe_zone": "words may touch 80 px side margins; key lines between y=300 and y=1550"
+  },
+  "structure": [
+    {
+      "role": "hook",
+      "seconds": [1.5, 2.5],
+      "options": [
+        "grid draws itself, one word fills the full width",
+        "a word slams in at 140 % and settles to full width",
+        "signal-orange flood wipes in, one black word in it"
+      ]
+    },
+    {
+      "role": "claim",
+      "seconds": [5, 7.5],
+      "options": [
+        "a line builds word by word, a slot machine cycles 3 nouns in the last slot",
+        "words stack into a 3-line block, grey ones turn to ink as they are spoken"
+      ]
+    },
+    {
+      "role": "turn",
+      "seconds": [6, 8],
+      "options": [
+        "inverted beat (black ground): the thesis lights up word by word, signal underline under the key word",
+        "the frame splits by a grid line; old claim slides out, new one rises from the mask"
+      ]
+    },
+    {
+      "role": "list",
+      "seconds": [5, 7],
+      "options": [
+        "numbers 01/02/03 with one word each, mask-rise, grid column per item",
+        "an odometer counts 1→3 while each item replaces the last"
+      ]
+    },
+    {
+      "role": "cta",
+      "seconds": [2.5, 3.5],
+      "options": [
+        "signal colour flood, code word full width, small mono instruction",
+        "black dip, code word types in, signal underline draws"
+      ]
+    }
+  ],
+  "effects": {
+    "signature": [
+      "fit-width-word",
+      "word-stagger",
+      "grey-to-ink",
+      "slot-machine",
+      "kinetic-underline",
+      "color-flood",
+      "line-draw"
+    ],
+    "min_signature": 5,
+    "pool": [
+      "variable-weight",
+      "mask-rise",
+      "dip-cut",
+      "odometer",
+      "blinds",
+      "iris",
+      "punch-in",
+      "marker-highlight",
+      "decode-scramble",
+      "mask-wipe",
+      "outline-to-fill"
+    ],
+    "pool_pick": 3
+  },
+  "variation": {
+    "knobs": {
+      "invert_beat": ["turn", "list"],
+      "grid_columns": [4, 6],
+      "word_stagger_ms": [60, 110],
+      "slam_scale": [1.25, 1.5],
+      "underline_side": ["under", "through"],
+      "hold_per_word_s": [0.25, 0.35]
+    },
+    "notes": [
+      "cuts on the voice beats; landed text is dead still",
+      "never fade + slide up; rotate entrance types (stagger, grey-to-ink, slot, mask-rise, slam)",
+      "only one inverted beat per film"
+    ]
+  },
+  "sound": {
+    "music": "optional punchy beat at -22 dB; cut on its beats (frames per beat = fps*60/BPM)",
+    "sfx": ["click", "tick", "impact", "whoosh", "pop"],
+    "lufs": -14
+  },
+  "assets": {
+    "rules": "code only: text, grid, lines, plates"
+  },
+  "rules": ["max 5 words on screen at once except the list", "signal orange only for one thing per beat"],
+  "files": {
+    "guide": "style.md",
+    "demo": "demo.mp4",
+    "preview": "preview.jpg"
+  }
+}

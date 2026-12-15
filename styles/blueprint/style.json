@@ -1,0 +1,148 @@
+{
+  "id": "blueprint",
+  "name": "Чертёж",
+  "en": "Blueprint",
+  "aliases": ["чертёж", "чертеж", "калька"],
+  "version": 1,
+  "status": "stable",
+  "author": "aslanbek",
+  "summary": "Technical blueprint: lines draw themselves on graph paper exactly when the voice names each part, iso blocks extrude, pulses run along graph edges, dimension callouts, hand notes. Shows how a system is built.",
+  "best_for": {
+    "goals": ["explain", "leads"],
+    "topics": [
+      "агент",
+      "схема",
+      "как устроен",
+      "автоматизация",
+      "бот",
+      "rag",
+      "цепочка",
+      "инструменты",
+      "процесс",
+      "архитектура",
+      "система",
+      "интеграция"
+    ],
+    "moods": ["инженерно", "ровно", "понятно", "покажу"]
+  },
+  "energy": 0.55,
+  "needs": {
+    "voice": true,
+    "ai_images": false,
+    "stock": false,
+    "three": false
+  },
+  "format": {
+    "aspect": "9:16",
+    "duration": [24, 32],
+    "fps": 30
+  },
+  "look": {
+    "palette": {
+      "blue": "#0D3B6E",
+      "glow": "#164C86",
+      "line": "#E8F1FF",
+      "line2": "#7FC8FF",
+      "mark": "#FFD23F",
+      "warn": "#FF6B5A"
+    },
+    "fonts": {
+      "display": "Tektur 600",
+      "text": "IBM Plex Sans 500",
+      "label": "IBM Plex Mono 400",
+      "hand": "Caveat 700"
+    },
+    "texture": "graph paper (5 mm + 25 mm lines, line2 at 15/30 %), radial glow #164C86, scanlines 6 %, grain 4 %",
+    "safe_zone": "diagram between y=300 and y=1550"
+  },
+  "structure": [
+    {
+      "role": "hook",
+      "seconds": [2.5, 3.5],
+      "options": [
+        "a circle draws on the graph paper with a label, title types 'X = ?'",
+        "a dimension line measures an empty space, the question types in it",
+        "camera slides over graph paper and stops on an empty node"
+      ]
+    },
+    {
+      "role": "parts",
+      "seconds": [7, 9],
+      "options": [
+        "lines grow from the centre node to 3 blocks, each block extrudes iso as it is named",
+        "blocks fade in as outlines, then fill with hatching when named"
+      ]
+    },
+    {
+      "role": "loop",
+      "seconds": [7, 9],
+      "options": [
+        "arrows close a loop 'план → действие → проверка', a pulse runs around twice",
+        "a flow chart builds top-down, a pulse walks it and returns"
+      ]
+    },
+    {
+      "role": "detail",
+      "seconds": [4, 6],
+      "options": [
+        "hand note in Caveat at the output; punch-in on the key node",
+        "dimension callout zooms into one block, label types"
+      ]
+    },
+    {
+      "role": "cta",
+      "seconds": [2.5, 3.5],
+      "options": [
+        "iris out of the key node to a clean sheet with the code word",
+        "the whole diagram scales down into a stamp in the corner; code word in Tektur"
+      ]
+    }
+  ],
+  "effects": {
+    "signature": ["line-draw", "node-graph", "callout", "typewriter", "punch-in", "iris", "scanlines"],
+    "min_signature": 5,
+    "pool": [
+      "film-grain",
+      "parallax-layers",
+      "exploded-view",
+      "decode-scramble",
+      "cursor-path",
+      "mask-wipe",
+      "bar-grow",
+      "kinetic-underline",
+      "marker-highlight",
+      "donut",
+      "before-after"
+    ],
+    "pool_pick": 3
+  },
+  "variation": {
+    "knobs": {
+      "layout": ["radial", "top-down", "left-right", "ring"],
+      "line_width": [3, 5],
+      "pulse_laps": [1, 3],
+      "iso_depth_px": [18, 34],
+      "hand_note_tilt_deg": [-8, 4],
+      "paper_parallax_px": [10, 30]
+    },
+    "notes": [
+      "each part appears exactly when the voice names it (use word times)",
+      "one punch-in per film, on the key node",
+      "yellow marks one thing at a time; red only for a warning"
+    ]
+  },
+  "sound": {
+    "music": false,
+    "sfx": ["tick", "type", "click", "ding", "whoosh-low", "pop"],
+    "lufs": -14
+  },
+  "assets": {
+    "rules": "code only; an optional object image is turned into an outline (edge detect) and coloured line"
+  },
+  "rules": ["all strokes are lines on blueprint: no filled shapes except light hatching", "labels are mono caps, tracked"],
+  "files": {
+    "guide": "style.md",
+    "demo": "demo.mp4",
+    "preview": "preview.jpg"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "language": "ru",
+  "voice": {
+    "provider": "auto",
+    "elevenlabs_voice_id": "",
+    "elevenlabs_model": "eleven_v4",
+    "piper_voice": "ru_RU-denis-medium",
+    "piper_speed": 0.95,
+    "edge_voice": "ru-RU-DmitryNeural",
+    "edge_rate": "+8%"
+  },
+  "images": { "provider": "none", "notes": "none | codex | gemini | external (the agent's own image tool drops files into assets/)" },
+  "content_rules": { "people": "allowed", "exclude": [], "notes": "e.g. {\"people\": \"none\"} or {\"exclude\": [\"women\", \"children\"]}: every image, stock and AI asset obeys it" },
+  "styles_dirs": [],
+  "offline": false
+}

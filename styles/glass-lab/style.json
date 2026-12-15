@@ -1,0 +1,148 @@
+{
+  "id": "glass-lab",
+  "name": "Стеклянная лаборатория",
+  "en": "Glass Lab",
+  "aliases": ["стеклянная лаборатория", "стекло", "glass"],
+  "version": 1,
+  "status": "stable",
+  "author": "aslanbek",
+  "summary": "Procedural Three.js glass and chrome in a dark studio: transmission capsules, token slabs, point clouds, slow orbit, rack focus, bloom. Calm premium 'lab of thought' for explaining how AI works inside.",
+  "best_for": {
+    "goals": ["explain", "wow", "leads"],
+    "topics": [
+      "токен",
+      "модель",
+      "нейросеть",
+      "контекст",
+      "как работает",
+      "внутри",
+      "llm",
+      "агент",
+      "память",
+      "сравнение моделей",
+      "ии"
+    ],
+    "moods": ["спокойно", "премиально", "точно", "научно"]
+  },
+  "energy": 0.5,
+  "needs": {
+    "voice": true,
+    "ai_images": false,
+    "stock": false,
+    "three": true,
+    "hdri": "optional Poly Haven studio HDRI (CC0)"
+  },
+  "format": {
+    "aspect": "9:16",
+    "duration": [24, 32],
+    "fps": 30
+  },
+  "look": {
+    "palette": {
+      "bg": "#0A0C11",
+      "glow": "#16202E",
+      "glass": "#9FE6FF",
+      "accent": "#C6FF3D",
+      "warm": "#FF9A62",
+      "text": "#F2F5F8"
+    },
+    "fonts": {
+      "display": "Unbounded 700",
+      "text": "Manrope 500-700",
+      "label": "Martian Mono 400"
+    },
+    "texture": "radial glow #16202E behind the hero (never a linear gradient); bloom 0.6-0.9; slight chromatic aberration at the frame edges; grain 3 %",
+    "safe_zone": "key text between y=240 and y=1450"
+  },
+  "structure": [
+    {
+      "role": "hook",
+      "seconds": [2.5, 3.5],
+      "options": [
+        "glass capsule turning on a slow orbit, a phrase inside it refracts; title blurs in word by word",
+        "camera pushes through a glass slab, the phrase sharpens behind it",
+        "a chrome sphere reflects the title, rack focus to the words"
+      ]
+    },
+    {
+      "role": "split",
+      "seconds": [5, 7],
+      "options": [
+        "the capsule cracks (exploded view) into glass slabs, each labelled with a token",
+        "the phrase falls into the glass and slices into slabs one by one"
+      ]
+    },
+    {
+      "role": "process",
+      "seconds": [6, 8],
+      "options": [
+        "slabs line up into a ribbon, orbit 3-5°/s, focus racks from slab to slab",
+        "slabs drop into a grid; an instanced wave of light runs across it"
+      ]
+    },
+    {
+      "role": "transform",
+      "seconds": [5, 7],
+      "options": [
+        "slabs burst into a point cloud that morphs into the answer phrase",
+        "slabs melt into a single sphere which prints the answer on its surface"
+      ]
+    },
+    {
+      "role": "cta",
+      "seconds": [2.5, 3.5],
+      "options": [
+        "the answer becomes the world: lime flood, code word in Unbounded",
+        "glass card with the code word floats forward, bloom swells"
+      ]
+    }
+  ],
+  "effects": {
+    "signature": ["glass-material", "orbit", "rack-focus", "bloom", "point-cloud-morph", "exploded-view", "word-stagger"],
+    "min_signature": 5,
+    "pool": [
+      "instance-wave",
+      "object-becomes-world",
+      "chromatic-aberration",
+      "motion-blur",
+      "turntable",
+      "dolly-zoom",
+      "blur-swap",
+      "decode-scramble",
+      "3d-text",
+      "light-leak"
+    ],
+    "pool_pick": 3
+  },
+  "variation": {
+    "knobs": {
+      "orbit_deg_per_s": [3, 5],
+      "ior": [1.35, 1.55],
+      "glass_roughness": [0.04, 0.16],
+      "hero_shape": ["capsule", "sphere", "torus", "rounded-slab"],
+      "accent": ["#C6FF3D", "#FF9A62"],
+      "camera_family": ["orbit", "crane-up", "side-track", "push-through"],
+      "points": [6000, 14000]
+    },
+    "notes": [
+      "calm pace: shots 2-3 s, moves 0.4-0.6 s with motion blur, one 0.5 s breath before the conclusion",
+      "glass needs something to refract: put light text or lines behind it",
+      "no camera family twice in a row"
+    ]
+  },
+  "sound": {
+    "music": "optional soft pad at -26 dB",
+    "sfx": ["whoosh-low", "ding", "tick", "riser", "glitch"],
+    "lufs": -14
+  },
+  "assets": {
+    "hdri": "mf.py assets search studio --kind hdri --source polyhaven (credit 'Powered by Poly Haven')",
+    "rules": "all geometry procedural; no stock, no people"
+  },
+  "rules": ["every 3D shot has a visible light change", "text never sits on bright refraction without a dark backing"],
+  "files": {
+    "guide": "style.md",
+    "demo": "demo.mp4",
+    "preview": "preview.jpg"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "id": "sky-parallax",
+  "name": "Небесный параллакс",
+  "en": "Sky Parallax",
+  "aliases": ["небесный параллакс", "небо", "параллакс", "колонны"],
+  "version": 1,
+  "status": "stable",
+  "author": "aslanbek",
+  "summary": "Real 3D objects in a painted sky (cards, Greek columns, clouds) with a 'motion off → flat' freeze trick, a tilted wall of effect tiles flown past in dark space, a fanned deck, prompt → code → render UI and a CTA button with overshoot.",
+  "best_for": {
+    "goals": ["leads", "promo", "wow"],
+    "topics": ["моушн", "анимация", "дизайн", "видео", "ролик", "эффект", "3d", "ии", "нейросеть", "код", "креатив"],
+    "moods": ["эпично", "дорого", "вау"]
+  },
+  "energy": 0.85,
+  "needs": {
+    "voice": true,
+    "ai_images": true,
+    "stock": false,
+    "three": true
+  },
+  "format": {
+    "aspect": "9:16",
+    "duration": [25, 32],
+    "fps": 30
+  },
+  "look": {
+    "palette": {
+      "sky": "#198396",
+      "light": "#E6EBE4",
+      "light2": "#E2E0E3",
+      "text": "#262427",
+      "neon1": "#9A25B1",
+      "neon2": "#58D6DB",
+      "yellow": "#F6FF2E",
+      "black": "#080609",
+      "white": "#FFFDFF",
+      "stone_red": "#95423A",
+      "marble_green": "#1D4039"
+    },
+    "fonts": {
+      "display": "Inter Tight 600-800",
+      "text": "Inter Tight 500"
+    },
+    "texture": "3D scenes: soft bloom, depth blur by layer, vignette, print halftone grain; UI scenes: clean light grey",
+    "safe_zone": "key text between y=288 and y=1248"
+  },
+  "structure": [
+    {
+      "role": "hook",
+      "seconds": [2.5, 3.5],
+      "options": [
+        "card flips back→face while flying up between 3D columns, camera pushes in; small chip 'собрано ИИ'",
+        "camera cranes up past a column capital to reveal the card hanging in the sky",
+        "card falls from the top edge, spins, stops face-on between columns"
+      ]
+    },
+    {
+      "role": "alive",
+      "seconds": [3, 4.5],
+      "options": [
+        "dolly-in, columns rotate slowly, clouds drift at 3 depths, light slides on flutes",
+        "orbit 4°/s around the card with parallax clouds"
+      ]
+    },
+    {
+      "role": "motion-off",
+      "seconds": [3, 3.5],
+      "options": [
+        "flash → exact freeze close-up → flash → static wide → accelerating left shift (1, 6, 12, 28, 69 px)",
+        "flash → freeze → desaturate to flat grey → snap back to colour"
+      ]
+    },
+    {
+      "role": "contrast",
+      "seconds": [2, 2.5],
+      "options": [
+        "light grey row of boring cards, words appear one by one",
+        "flat template slide with stock layout, words appear"
+      ]
+    },
+    {
+      "role": "effects-wall",
+      "seconds": [2.5, 3],
+      "options": [
+        "tilted slab of effect tiles enters bottom-right, camera flies along it (peak ~160 px/frame, long decel), big white words after the peak",
+        "slab enters from top-left, camera dives down along it"
+      ]
+    },
+    {
+      "role": "method",
+      "seconds": [4, 5.5],
+      "options": [
+        "fan of effect cards → one picked → it unfolds into a prompt field → code panel → render bar becomes a preview of the hook",
+        "chat: prompt bubble → code bubble → video bubble plays the hook"
+      ]
+    },
+    {
+      "role": "cta",
+      "seconds": [3, 4],
+      "options": [
+        "'Подписаться' pressed by a cursor → '✓ Вы подписаны'; white code-word button with guide lines and ~6 % overshoot → crossfade to '✉ инструкция' pill",
+        "code-word button with overshoot; it shrinks into an envelope that flies off"
+      ]
+    },
+    {
+      "role": "promise",
+      "seconds": [2.5, 3.5],
+      "options": [
+        "three vertical cards rise with an 11-frame stagger: Эффекты / Промпты / Пошагово",
+        "checklist card with three ticks"
+      ]
+    },
+    {
+      "role": "outro",
+      "seconds": [1.4, 2],
+      "options": [
+        "shutter closes to a slit in 8 frames, centred code word on #080609",
+        "words one at a time on black, code-word capsule underneath"
+      ]
+    }
+  ],
+  "effects": {
+    "signature": [
+      "sky-columns-3d",
+      "motion-off",
+      "tile-wall-flythrough",
+      "card-fan",
+      "prompt-box",
+      "button-press",
+      "letterbox-words"
+    ],
+    "min_signature": 5,
+    "pool": [
+      "card-flip",
+      "rack-focus",
+      "orbit",
+      "flash-cut",
+      "cursor-path",
+      "ui-chip",
+      "bloom",
+      "halftone",
+      "speed-ramp",
+      "whip-pan",
+      "object-becomes-world"
+    ],
+    "pool_pick": 3
+  },
+  "variation": {
+    "knobs": {
+      "columns_count": [3, 5],
+      "camera_fov": [32, 40],
+      "wall_tilt_deg": [-28, -16],
+      "wall_peak_px_per_frame": [140, 180],
+      "freeze_close_frames": [30, 40],
+      "cta_overshoot": [0.05, 0.07],
+      "cloud_layers": [2, 4],
+      "card_face": ["ace-of-spades-microchip", "king-with-circuit-crown", "joker-holding-a-cursor"]
+    },
+    "notes": [
+      "during freezes zero pixels change (check frame differences)",
+      "the slab never fills the frame: its edges and dark space stay visible",
+      "columns are real geometry (flutes, volutes, broken ends), never flat pictures",
+      "no people in tiles or images"
+    ]
+  },
+  "sound": {
+    "music": false,
+    "sfx": ["impact", "whoosh", "whoosh-low", "shutter", "tick", "type", "click", "pop", "ding"],
+    "bass_hits_at": ["hook", "motion-off", "effects-wall", "method", "cta"],
+    "lufs": -14
+  },
+  "assets": {
+    "prompts": "see style.md",
+    "rules": "tiles are AI images of abstract effects (no people, no logos)"
+  },
+  "rules": [
+    "copy the animation mechanics, never another creator's elements",
+    "every 3D object has visible volume and changing light"
+  ],
+  "files": {
+    "guide": "style.md",
+    "demo": "demo.mp4",
+    "preview": "preview.jpg",
+    "starter": "starter/"
+  }
+}

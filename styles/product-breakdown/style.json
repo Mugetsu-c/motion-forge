@@ -1,0 +1,191 @@
+{
+  "id": "product-breakdown",
+  "name": "Брейкдаун продукта",
+  "en": "Product Breakdown",
+  "aliases": ["брейкдаун", "брейкдаун продукта", "разбор продукта", "product shot", "продуктовый"],
+  "version": 1,
+  "status": "stable",
+  "author": "aslanbek",
+  "summary": "Ordinary phone photo turns into an ad shot step by step: UI chips, corner brackets, pixel wave, prompt box, fanned options, 3D layer split, before/after wipe.",
+  "best_for": {
+    "goals": ["leads", "promo", "explain"],
+    "topics": [
+      "фото",
+      "товар",
+      "продукт",
+      "реклама",
+      "кадр",
+      "карточка товара",
+      "маркетплейс",
+      "нейросеть",
+      "генерация",
+      "промпт",
+      "ии"
+    ],
+    "moods": ["практично", "бодро", "показать процесс"]
+  },
+  "energy": 0.75,
+  "needs": {
+    "voice": true,
+    "ai_images": true,
+    "stock": false,
+    "three": false,
+    "user_photo": "optional: the product photo; otherwise generate an amateur phone photo"
+  },
+  "format": {
+    "aspect": "9:16",
+    "duration": [22, 32],
+    "fps": 30
+  },
+  "look": {
+    "palette": {
+      "accent": "#19D3B5",
+      "accent_dark": "#0B8F7A",
+      "ink": "#07212A",
+      "on_accent": "#07212A",
+      "accent2": "#FFD23F",
+      "soft": "#9FE9DC",
+      "teal": "#0487A4",
+      "white": "#FFFFFF",
+      "no": "#F73933"
+    },
+    "fonts": {
+      "display": "Unbounded 700-800",
+      "text": "Inter Tight 600-800",
+      "brand_alt": "Montserrat"
+    },
+    "texture": "clean, no grain on product shots; dark #07212A with a soft #0487A4 radial glow (<=35 %) between scenes",
+    "safe_zone": "key text between y=220 and y=1500"
+  },
+  "structure": [
+    {
+      "role": "hook",
+      "seconds": [1.2, 2],
+      "options": [
+        "final ad shot full screen + push-in + chip 'Кадр полностью сгенерирован'",
+        "split: amateur photo vs final, divider snaps to final",
+        "final shot flies back into a 3D-tilted card (rotateY ~18°)"
+      ]
+    },
+    {
+      "role": "problem",
+      "seconds": [3, 4.5],
+      "options": [
+        "source photo in a code-drawn phone; 'no X, no Y' chips struck through and flying off",
+        "source photo full screen; corner brackets mark clutter with yellow chips, dark vignette 'Плохой свет'"
+      ]
+    },
+    {
+      "role": "step-1",
+      "seconds": [3, 4],
+      "options": [
+        "'ШАГ 1' slams in; pixel wave eats the background down to a checkerboard; callout 'Объект'",
+        "cut-out lifts off the photo with a shadow, background dissolves into dots"
+      ]
+    },
+    {
+      "role": "step-2",
+      "seconds": [3, 4],
+      "options": [
+        "prompt box types the scene, key words highlighted yellow, cursor presses '✦ Создать'",
+        "chat bubble with the prompt, typing dots, answer card appears"
+      ]
+    },
+    {
+      "role": "options",
+      "seconds": [2, 3],
+      "options": [
+        "3 location cards fan out from the press point, active highlight walks 1-2-3, check mark on the chosen, others swiped away with blur",
+        "3 cards drop in a row, 2 dim, the chosen grows to full screen"
+      ]
+    },
+    {
+      "role": "explain",
+      "seconds": [2.5, 3.5],
+      "options": [
+        "final splits into 3 tilted 3D layers with accent edges: background, object, light; chips 'Свет', 'Тень', 'Отражение'",
+        "hotspot callouts on light, shadow, reflection over the final"
+      ]
+    },
+    {
+      "role": "compare",
+      "seconds": [2, 2.5],
+      "options": [
+        "vertical before/after wipe with round handle; object aligned in both",
+        "flip card: before on the front, after on the back"
+      ]
+    },
+    {
+      "role": "cta",
+      "seconds": [3.5, 5],
+      "options": [
+        "diagonal pixel wave closes to dark; chrome icon bobs; 'Напиши' + code word on a tilted accent plate with brackets",
+        "dark card: code word types in, accent underline, 'пришлю промпт целиком'"
+      ]
+    }
+  ],
+  "effects": {
+    "signature": [
+      "ui-chip",
+      "corner-brackets",
+      "pixel-wave",
+      "prompt-box",
+      "card-fan",
+      "layer-explode",
+      "before-after",
+      "cutout-checker"
+    ],
+    "min_signature": 5,
+    "pool": [
+      "phone-frame",
+      "callout",
+      "whip-pan",
+      "flash-cut",
+      "deck-swipe",
+      "punch-in",
+      "kinetic-underline",
+      "marker-highlight",
+      "cursor-path",
+      "zoom-through",
+      "glitch-cut"
+    ],
+    "pool_pick": 3
+  },
+  "variation": {
+    "knobs": {
+      "transition_frames": [4, 8],
+      "chip_corner": ["top-left", "top-right"],
+      "fan_spread_deg": [28, 44],
+      "layer_tilt_deg": [14, 24],
+      "wave_cell_px": [28, 44],
+      "cta_tilt_deg": [-3, 3],
+      "push_in": [1.04, 1.1]
+    },
+    "notes": [
+      "never the same transition twice in a row; 4-8 frame transitions",
+      "motion never stops longer than 0.6 s except the final CTA hold",
+      "accent = mint #19D3B5 always; yellow #FFD23F only for problems and highlighted words"
+    ]
+  },
+  "sound": {
+    "music": false,
+    "sfx": ["tick", "pop", "type", "click", "whoosh", "glitch", "riser", "impact"],
+    "sfx_under_voice_db": [10, 14],
+    "lufs": -14
+  },
+  "assets": {
+    "prompts": "see style.md: amateur source photo, cut-out, 3 ad locations, chrome icon",
+    "rules": "exact text, logos, numbers and UI are code; generated pixels only for photos"
+  },
+  "rules": [
+    "every beat is a visible state change",
+    "text on screen = short theses, not subtitles",
+    "the object keeps position and scale across before/after"
+  ],
+  "files": {
+    "guide": "style.md",
+    "demo": "demo.mp4",
+    "preview": "preview.jpg",
+    "starter": "starter/"
+  }
+}
